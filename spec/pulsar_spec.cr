@@ -76,6 +76,23 @@ describe Pulsar do
     called.should be_true
   end
 
+  it "returns the block's type when timing an event" do
+    result = Pulsar::TestTimedEvent.publish do
+      "return me"
+    end
+
+    typeof(result).should eq(String)
+    result.should eq("return me")
+  end
+
+  it "returns nil when the timed block returns nil" do
+    result = Pulsar::TestTimedEvent.publish do
+      nil
+    end
+
+    result.should be_nil
+  end
+
   it "allows clearing subscribers" do
     called = false
     Pulsar::TestEvent.subscribe do
