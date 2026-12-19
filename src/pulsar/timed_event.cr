@@ -118,9 +118,9 @@ abstract class Pulsar::TimedEvent < Pulsar::BaseEvent
     end
   end
 
-  protected def publish(&)
+  protected def publish(& : -> T) : T forall T
     log_event if Pulsar.test_mode_enabled?
-    result = nil
+    result = uninitialized T
     duration = Time.measure do
       result = yield
     end
